@@ -1,0 +1,292 @@
+
+
+---
+import Layout from "../layouts/MainLayout.astro";
+import { servicios } from "../data/data";
+import { artesanos } from "../data/artesanos.js";
+import ServicioCard from "../components/ServicioCard.astro";
+---
+
+<Layout titulo="Inicio | Taller de Latonería y Pintura">
+
+    <!-- SECCIÓN 1: INICIO / HERO -->
+    <section class="hero" id="inicio">
+
+        <div class="hero-contenido">
+
+            <span>ESPECIALISTAS EN REPARACIÓN AUTOMOTRIZ</span>
+
+            <h1>
+                Recuperamos la belleza
+                <strong>de tu vehículo</strong>
+            </h1>
+
+            <p>
+                Ofrecemos servicios de latonería, pintura,
+                reparación de golpes y restauración automotriz.
+            </p>
+
+            <a href="/servicios" class="boton">
+                Conoce nuestros servicios →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECCIÓN 2: SERVICIOS -->
+    <section class="seccion" id="servicios">
+
+        <h2>Nuestros servicios</h2>
+
+        <p class="subtitulo">
+            Calidad, experiencia y compromiso en cada trabajo.
+        </p>
+
+        <div class="grid-servicios">
+
+            {servicios.slice(0, 3).map((servicio) => (
+                <ServicioCard servicio={servicio} />
+            ))}
+
+        </div>
+
+        <a href="/servicios" class="boton-secundario">
+            Ver todos los servicios →
+        </a>
+
+    </section>
+
+
+    <!-- SECCIÓN 3: NOSOTROS -->
+    <section class="nosotros" id="nosotros">
+
+        <h2>Experiencia y calidad a tu servicio</h2>
+
+        <p>
+            Trabajamos para devolverle a tu vehículo su mejor apariencia.
+            Nos especializamos en reparación de carrocería, pintura
+            automotriz y restauración.
+        </p>
+
+        <p>
+            Nuestro compromiso es ofrecer trabajos de calidad,
+            atención personalizada y soluciones para cada vehículo.
+        </p>
+
+    </section>
+
+
+
+    <section class="seccion equipo" id="especialistas">
+        <h2>Nuestros especialistas</h2>
+        <p class="subtitulo">Conoce al equipo de ejemplo que representa las áreas de trabajo del taller.</p>
+        <div class="grid-servicios">
+            {artesanos.map((persona) => (
+                <article class="perfil">
+                    <img src={persona.imagen} alt={`Imagen referencial de ${persona.especialidad}`} loading="lazy" />
+                    <div class="perfil-contenido">
+                        <h3>{persona.nombre}</h3>
+                        <p>{persona.especialidad}</p>
+                        <a href={`/artesano/${persona.slug}`}>Conocer perfil →</a>
+                    </div>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: CONTACTO -->
+    <section class="contacto" id="contacto">
+
+        <h2>¿Necesitas reparar tu vehículo?</h2>
+
+        <p>
+            Estamos preparados para ayudarte.
+            Conoce nuestros servicios y encuentra la solución
+            que necesitas para tu automóvil.
+        </p>
+
+        <a href="/servicios" class="boton">
+            Solicitar información →
+        </a>
+
+    </section>
+
+</Layout>
+
+
+<style>
+
+    /* HERO / INICIO */
+
+    .hero {
+        min-height: 480px;
+        display: flex;
+        align-items: center;
+        padding: 4rem 8%;
+        color: white;
+
+        background:
+            linear-gradient(
+                rgba(0,0,0,.75),
+                rgba(0,0,0,.75)
+            ),
+            url("/images/taller.jpg") center/cover;
+    }
+
+    .hero-contenido {
+        max-width: 700px;
+    }
+
+    .hero span {
+        color: #f87171;
+        font-weight: bold;
+        letter-spacing: 2px;
+        font-size: .8rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.2rem, 5vw, 3.8rem);
+        line-height: 1.15;
+    }
+
+    .hero h1 strong {
+        color: #ef4444;
+        display: block;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: #e5e7eb;
+    }
+
+
+    /* BOTONES */
+
+    .boton,
+    .boton-secundario {
+        display: inline-block;
+        padding: .9rem 1.5rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 1rem;
+        transition: .3s;
+    }
+
+    .boton {
+        background: #dc2626;
+        color: white;
+    }
+
+    .boton:hover {
+        background: #991b1b;
+        transform: translateY(-2px);
+    }
+
+
+    /* SERVICIOS */
+
+    .seccion {
+        max-width: 1200px;
+        margin: auto;
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .seccion h2,
+    .nosotros h2,
+    .contacto h2 {
+        font-size: 2rem;
+        color: #111827;
+    }
+
+    .subtitulo {
+        color: #64748b;
+        margin-bottom: 2rem;
+    }
+
+    .grid-servicios {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        text-align: left;
+    }
+
+    .boton-secundario {
+        background: #111827;
+        color: white;
+    }
+
+    .boton-secundario:hover {
+        background: #374151;
+    }
+
+
+    /* NOSOTROS */
+
+    .nosotros {
+        background: #e5e7eb;
+        padding: 3rem 2rem;
+        text-align: center;
+    }
+
+    .nosotros p {
+        max-width: 750px;
+        margin: 1rem auto;
+        line-height: 1.8;
+        color: #475569;
+    }
+
+
+    /* CONTACTO */
+
+    .contacto {
+        background: #f8fafc;
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .perfil { background: white; border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb; box-shadow: 0 3px 10px rgba(0,0,0,.08); }
+    .perfil img { width: 100%; height: 210px; object-fit: cover; }
+    .perfil-contenido { padding: 1.2rem; }
+    .perfil-contenido h3 { color: #111827; }
+    .perfil-contenido p { color: #64748b; }
+    .perfil-contenido a { color: #dc2626; font-weight: bold; text-decoration: none; }
+
+    .contacto p {
+        max-width: 700px;
+        margin: auto;
+        line-height: 1.8;
+        color: #64748b;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 600px) {
+
+        .hero {
+            min-height: 400px;
+            padding: 3rem 6%;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+        }
+
+        .seccion {
+            padding: 3rem 1rem;
+        }
+
+        .nosotros,
+        .contacto {
+            padding: 3rem 1rem;
+        }
+
+    }
+
+</style>

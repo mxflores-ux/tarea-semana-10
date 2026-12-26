@@ -1,0 +1,130 @@
+
+---
+import { menuPrincipal, esActivo } from "../data/navegacion";
+
+const rutaActual = Astro.url.pathname;
+---
+
+<header class="site-header">
+    <div class="container header-content">
+
+        <a href="/" class="logo">
+            🔧 TALLER AUTOMOTRIZ
+        </a>
+
+        <button
+            id="boton-menu"
+            class="boton-menu"
+            aria-expanded="false"
+            aria-controls="menu-principal"
+            aria-label="Abrir menú"
+        >
+            ☰ Menú
+        </button>
+
+        <nav id="menu-principal" class="menu-principal">
+            {menuPrincipal.map((item) => (
+                <a
+                    href={item.ruta}
+                    class:list={{
+                        activo: esActivo(rutaActual, item.ruta)
+                    }}
+                    aria-current={
+                        esActivo(rutaActual, item.ruta)
+                            ? "page"
+                            : undefined
+                    }
+                >
+                    {item.nombre}
+                </a>
+            ))}
+        </nav>
+
+    </div>
+</header>
+
+<script>
+    const boton = document.querySelector("#boton-menu");
+    const menu = document.querySelector("#menu-principal");
+
+    boton?.addEventListener("click", () => {
+        const abierto = menu?.classList.toggle("mostrar");
+
+        boton.setAttribute(
+            "aria-expanded",
+            String(Boolean(abierto))
+        );
+    });
+</script>
+
+<style>
+    .site-header {
+        background: #111827;
+        color: white;
+        border-bottom: 3px solid #dc2626;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .header-content {
+        max-width: 1200px;
+        margin: auto;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .menu-principal {
+        display: flex;
+        gap: 25px;
+    }
+
+    .menu-principal a {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .menu-principal a:hover,
+    .menu-principal a.activo {
+        color: #ef4444;
+    }
+
+    .boton-menu {
+        display: none;
+        background: #dc2626;
+        color: white;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+    }
+
+    @media (max-width: 700px) {
+        .header-content {
+            flex-wrap: wrap;
+        }
+
+        .boton-menu {
+            display: block;
+        }
+
+        .menu-principal {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            padding-top: 20px;
+        }
+
+        .menu-principal.mostrar {
+            display: flex;
+        }
+    }
+</style>

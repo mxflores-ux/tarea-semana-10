@@ -1,0 +1,42 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Migas from "../../components/Migas.astro";
+import { artesanos } from "../../data/artesanos.js";
+
+export function getStaticPaths() {
+  return artesanos.map((artesano) => ({
+    params: { slug: artesano.slug },
+    props: { artesano }
+  }));
+}
+const { artesano } = Astro.props;
+---
+<MainLayout titulo={artesano.nombre}>
+  <div class="container perfil-pagina">
+    <Migas items={[
+      { texto: "Nuestros especialistas", href: "/#especialistas" },
+      { texto: artesano.nombre }
+    ]} />
+    <article class="perfil-detalle">
+      <img src={artesano.imagen} alt={`Imagen referencial de ${artesano.especialidad}`} />
+      <div>
+        <span>{artesano.especialidad}</span>
+        <h1>{artesano.nombre}</h1>
+        <p>{artesano.descripcion}</p>
+        <p class="nota">{artesano.experiencia}</p>
+        <a href="/#especialistas">← Regresar a nuestros especialistas</a>
+      </div>
+    </article>
+  </div>
+</MainLayout>
+<style>
+  .perfil-pagina { padding-bottom:55px; }
+  .perfil-detalle { display:grid; grid-template-columns:minmax(240px,380px) 1fr; gap:30px; padding:25px; background:white; border:1px solid #e5e7eb; border-radius:12px; }
+  .perfil-detalle img { width:100%; height:320px; object-fit:cover; border-radius:8px; }
+  .perfil-detalle span { color:#dc2626; font-weight:bold; }
+  .perfil-detalle h1 { color:#111827; }
+  .perfil-detalle p { color:#475569; line-height:1.8; }
+  .perfil-detalle .nota { font-size:.9rem; color:#64748b; }
+  .perfil-detalle a { display:inline-block; margin-top:15px; color:#dc2626; font-weight:bold; text-decoration:none; }
+  @media(max-width:700px) { .perfil-detalle { grid-template-columns:1fr; } .perfil-detalle img { height:250px; } }
+</style>

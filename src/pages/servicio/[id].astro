@@ -1,0 +1,249 @@
+
+---
+import Layout from "../../layouts/MainLayout.astro";
+import Migas from "../../components/Migas.astro";
+import { servicios } from "../../data/data";
+
+export function getStaticPaths() {
+    return servicios.map((servicio, i) => ({
+        params: { id: String(servicio.id) },
+        props: {
+            servicio,
+            anterior: servicios[i - 1] ?? null,
+            siguiente: servicios[i + 1] ?? null,
+        },
+    }));
+}
+
+const { servicio, anterior, siguiente } = Astro.props;
+
+// Mostrar otros servicios de la misma categoría
+const relacionados = servicios.filter(
+    (s) =>
+        s.categoriaSlug === servicio.categoriaSlug &&
+        s.id !== servicio.id
+);
+---
+
+<Layout titulo={servicio.nombre}>
+
+    <!-- 1. Migas de pan -->
+    <Migas
+        items={[
+            { texto: "Servicios", href: "/servicios" },
+            {
+                texto: servicio.categoria,
+                href: `/categoria/${servicio.categoriaSlug}`,
+            },
+            { texto: servicio.nombre },
+        ]}
+    />
+
+    <!-- 2. Información principal del servicio -->
+    <article class="detalle-servicio">
+
+        <img
+            src={servicio.imagen}
+            alt={`Servicio de ${servicio.nombre}`}
+            class="imagen-detalle"
+        />
+
+        <div class="info">
+
+            <a
+                href={`/categoria/${servicio.categoriaSlug}`}
+                class="badge"
+            >
+                {servicio.categoria}
+            </a>
+
+            <h1>{servicio.nombre}</h1>
+
+            <p class="descripcion">
+                {servicio.descripcion}
+            </p>
+
+            <div class="beneficios">
+                <h3>¿Por qué elegir nuestro taller?</h3>
+
+                <ul>
+                    <li>Atención personalizada.</li>
+                    <li>Trabajos de calidad.</li>
+                    <li>Experiencia en reparación automotriz.</li>
+                    <li>Compromiso con nuestros clientes.</li>
+                </ul>
+            </div>
+
+            <a href="/#contacto" class="btn-contacto">
+                Consultar por este servicio →
+            </a>
+
+            <!-- Servicios relacionados -->
+            {relacionados.length > 0 && (
+                <div class="relacionados">
+                    <h3>Otros servicios que te pueden interesar:</h3>
+
+                    <ul>
+                        {relacionados.map((rel) => (
+                            <li>
+                                <a href={`/servicio/${rel.id}`}>
+                                    {rel.nombre}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+
+        </div>
+    </article>
+
+    <!-- 3. Navegación anterior y siguiente -->
+    <nav
+        class="secuencial"
+        aria-label="Navegación entre servicios"
+    >
+        {anterior ? (
+            <a href={`/servicio/${anterior.id}`} class="btn-seq">
+                ← Anterior: {anterior.nombre}
+            </a>
+        ) : (
+            <span></span>
+        )}
+
+        {siguiente && (
+            <a href={`/servicio/${siguiente.id}`} class="btn-seq">
+                Siguiente: {siguiente.nombre} →
+            </a>
+        )}
+    </nav>
+
+</Layout>
+
+<style>
+    .detalle-servicio {
+        display: grid;
+        grid-template-columns: 350px 1fr;
+        gap: 2rem;
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .imagen-detalle {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .badge {
+        display: inline-block;
+        background: #fee2e2;
+        color: #b91c1c;
+        padding: .3rem .8rem;
+        border-radius: 999px;
+        font-weight: bold;
+        font-size: .85rem;
+        text-decoration: none;
+    }
+
+    .info h1 {
+        margin: .8rem 0;
+        font-size: 2rem;
+        color: #111827;
+    }
+
+    .descripcion {
+        color: #4b5563;
+        line-height: 1.7;
+        font-size: 1.05rem;
+    }
+
+    .beneficios {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        background: #f9fafb;
+        border-radius: 8px;
+    }
+
+    .beneficios h3 {
+        color: #dc2626;
+    }
+
+    .beneficios li {
+        margin-bottom: .6rem;
+        color: #4b5563;
+    }
+
+    .btn-contacto {
+        display: inline-block;
+        margin-top: 1rem;
+        background: #dc2626;
+        color: white;
+        padding: .8rem 1.2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .btn-contacto:hover {
+        background: #991b1b;
+    }
+
+    .relacionados {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .relacionados a {
+        color: #dc2626;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .relacionados a:hover {
+        text-decoration: underline;
+    }
+
+    .secuencial {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 2rem;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-seq {
+        background: #111827;
+        color: white;
+        padding: .7rem 1.2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .btn-seq:hover {
+        background: #374151;
+    }
+
+    @media (max-width: 768px) {
+        .detalle-servicio {
+            grid-template-columns: 1fr;
+        }
+
+        .imagen-detalle {
+            max-width: 100%;
+            height: 280px;
+        }
+
+        .info h1 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+

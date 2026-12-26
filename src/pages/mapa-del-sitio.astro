@@ -1,0 +1,40 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Migas from "../components/Migas.astro";
+import { menuPrincipal } from "../data/navegacion";
+import { categorias, servicios } from "../data/data";
+import { artesanos } from "../data/artesanos.js";
+---
+<MainLayout titulo="Mapa del sitio">
+  <div class="container mapa">
+    <Migas items={[{ texto: "Mapa del sitio" }]} />
+    <h1>Mapa del sitio</h1>
+    <p>Selecciona una sección para navegar por el contenido del taller.</p>
+    <section>
+      <h2>Páginas principales</h2>
+      <ul>{menuPrincipal.map((item) => <li><a href={item.ruta}>{item.nombre}</a></li>)}</ul>
+    </section>
+    <section>
+      <h2>Servicios y categorías</h2>
+      <ul>
+        <li><a href="/servicios">Todos los servicios</a>
+          <ul>{categorias.map((categoria) => <li><a href={`/categoria/${categoria.slug}`}>{categoria.nombre}</a>
+            <ul>{servicios.filter((s) => s.categoriaSlug === categoria.slug).map((servicio) => <li><a href={`/servicio/${servicio.id}`}>{servicio.nombre}</a></li>)}</ul>
+          </li>)}</ul>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Nuestros especialistas</h2>
+      <ul>{artesanos.map((persona) => <li><a href={`/artesano/${persona.slug}`}>{persona.nombre} – {persona.especialidad}</a></li>)}</ul>
+    </section>
+  </div>
+</MainLayout>
+<style>
+  .mapa { padding-bottom:50px; }
+  h1,h2 { color:#111827; }
+  section { margin:25px 0; padding:20px; background:white; border:1px solid #e5e7eb; border-radius:10px; }
+  li { margin:9px 0; color:#475569; }
+  a { color:#dc2626; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+</style>

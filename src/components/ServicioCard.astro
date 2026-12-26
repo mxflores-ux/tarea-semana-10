@@ -1,0 +1,97 @@
+
+
+---
+import type { Servicio } from "../data/data";
+
+interface Props {
+    servicio: Servicio;
+}
+
+const { servicio } = Astro.props;
+---
+
+<article class="card">
+    <img
+        src={servicio.imagen}
+        alt={servicio.nombre}
+        loading="lazy"
+    />
+
+    <div class="card-body">
+        <span class="badge">{servicio.categoria}</span>
+
+        <h3>{servicio.nombre}</h3>
+
+        <p>{servicio.descripcion}</p>
+
+        <a href={`/servicio/${servicio.id}`} class="btn-detalle">
+            Ver detalles →
+        </a>
+    </div>
+</article>
+
+<style>
+    .card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        transition: transform .3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+    }
+
+    .card-body {
+        padding: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .badge {
+        background: #fee2e2;
+        color: #b91c1c;
+        padding: .3rem .7rem;
+        border-radius: 20px;
+        font-size: .75rem;
+        font-weight: bold;
+        align-self: flex-start;
+    }
+
+    h3 {
+        color: #111827;
+        margin: .8rem 0;
+    }
+
+    p {
+        color: #64748b;
+        font-size: .9rem;
+        line-height: 1.6;
+    }
+
+    .btn-detalle {
+        margin-top: auto;
+        background: #dc2626;
+        color: white;
+        padding: .7rem;
+        border-radius: 6px;
+        text-decoration: none;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .btn-detalle:hover {
+        background: #991b1b;
+    }
+</style>

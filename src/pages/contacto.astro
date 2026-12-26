@@ -1,0 +1,33 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Migas from "../components/Migas.astro";
+---
+<MainLayout titulo="Contacto">
+  <div class="container pagina">
+    <Migas items={[{ texto: "Contacto" }]} />
+    <h1>Contáctanos</h1>
+    <p>¿Necesitas reparar, pintar o restaurar tu vehículo? Comunícate con nuestro taller para solicitar información y coordinar una evaluación.</p>
+    <div class="contacto-card">
+      <h2>Taller de Latonería y Pintura</h2>
+      <p><strong>Ubicación:</strong> Cuenca, Ecuador</p>
+      <p>NUMEROS DE ATENCION AL CLIENTE:
+        (0979545598)
+         HORARIOS DE ATENCION
+         Lunes a Viernes 
+         8:am  a  6:00pm
+         Sabados
+         8:00am  a  2:00pm
+
+      </p>
+      <a href="/servicios">Revisar servicios disponibles →</a>
+    </div>
+  </div>
+</MainLayout>
+<style>
+  .pagina { min-height:420px; padding-bottom:50px; }
+  h1 { color:#111827; }
+  p { max-width:850px; color:#475569; line-height:1.8; }
+  .contacto-card { max-width:650px; margin:25px 0; padding:25px; background:white; border:1px solid #e5e7eb; border-radius:10px; }
+  .contacto-card h2 { color:#dc2626; }
+  .contacto-card a { color:#dc2626; font-weight:bold; text-decoration:none; }
+</style>

@@ -1,0 +1,100 @@
+
+---
+import { menuPrincipal } from "../data/navegacion";
+import { categorias } from "../data/data";
+---
+
+<footer class="footer">
+    <div class="footer-contenido">
+
+        <section>
+            <h3>🔧 Taller de Latonería y Pintura</h3>
+            <p>
+                Especialistas en reparación de golpes,
+                pintura y restauración de vehículos.
+            </p>
+        </section>
+
+        <section>
+            <h3>Contacto</h3>
+            <p>Cuenca, Ecuador</p>
+            <a href="/contacto">Atención personalizada para tu vehículo</a>
+        </section>
+
+        <section>
+            <h3>Navegación</h3>
+
+            {menuPrincipal.map((item) => (
+                <a href={item.ruta}>{item.nombre}</a>
+            ))}
+        </section>
+
+        <section>
+            <h3>Mapa del sitio</h3>
+            <a href="/mapa-del-sitio">Ver todas las páginas</a>
+        </section>
+
+        <section>
+            <h3>Categorías</h3>
+
+            {categorias.map((categoria) => (
+                <a href={`/categoria/${categoria.slug}`}>
+                    {categoria.nombre}
+                </a>
+            ))}
+        </section>
+
+    </div>
+
+    <div class="footer-final">
+        © {new Date().getFullYear()} Taller Automotriz.
+        Todos los derechos reservados.
+    </div>
+</footer>
+
+<style>
+    .footer {
+        background: #111827;
+        color: white;
+        padding: 45px 6% 15px;
+        margin-top: 40px;
+    }
+
+    .footer-contenido {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 30px;
+    }
+
+    .footer h3 {
+        color: #ef4444;
+        font-size: 16px;
+    }
+
+    .footer p,
+    .footer a {
+        color: #cbd5e1;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .footer a {
+        display: block;
+        text-decoration: none;
+    }
+
+    .footer a:hover {
+        color: white;
+    }
+
+    .footer-final {
+        border-top: 1px solid #374151;
+        margin-top: 30px;
+        padding-top: 15px;
+        text-align: center;
+        font-size: 11px;
+        color: #94a3b8;
+    }
+</style>
